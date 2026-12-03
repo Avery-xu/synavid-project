@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" sizes="256x256" href="assets/synavid-mark.png">
 <link rel="stylesheet" href="assets/review.css"><link rel="stylesheet" href="project.css"><script defer src="assets/examples.js"></script></head>
 <body><a class="skip" href="#overview-section">Skip to scene tour</a>
-<div class="mast"><a class="word" href="#top">SynAVID</a><nav aria-label="Main navigation"><a href="#abstract">Abstract</a><a href="#overview-section">Demos</a><a href="#figures">Figures</a></nav></div>
+<div class="mast"><a class="word" href="#top">SynAVID</a><nav aria-label="Main navigation"><a href="#abstract">Abstract</a><a href="#overview-section">Demos</a><a href="#dataset-comparison">Datasets</a><a href="#figures">Figures</a><a href="#results">Results</a></nav></div>
 <main class="showcase" id="top">
 <header class="intro"><h1><img src="assets/synavid-mark.png" alt="" width="256" height="256">SynAVID</h1><p>A Synthetic Audio-Visual Immersive Dataset of Dynamic Scenes</p>
   <div class="byline">
@@ -23,7 +23,7 @@
     </ul>
   </div>
   <div class="project-links" role="group" aria-label="Project resources">
-    <button type="button" disabled><img src="assets/arxiv.svg" width="18" height="18" alt="">arXiv</button>
+    <a href="https://arxiv.org/abs/2611.32311"><img src="assets/arxiv.svg" width="18" height="18" alt="">arXiv</a>
     <a href="https://medialab.sjtu.edu.cn/files/SynAVID/">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
         <ellipse cx="12" cy="5.5" rx="8" ry="3.5"/>
@@ -55,6 +55,64 @@
 <tr><td><button type="button" class="cue" data-time="52.5">0:52.5</button></td><th scope="row">Snow</th><td>A wolf howl</td><td>26–33.5 s</td></tr>
 </tbody></table>
 </details></section>
+<section id="dataset-comparison" class="paper-tables">
+<h2>Dataset comparison</h2>
+<p class="table-note">Table 1 compares reported capture configurations. Fixed and moving refer to cameras. Audio includes recordings or impulse responses. GeoGT denotes reference depth or surfaces. Paired edits have matched original and edited captures.</p>
+<p class="table-key">✓ Included &nbsp; × Not included &nbsp; — Not applicable</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Dataset comparison"><table class="paper-data comparison"><caption class="visually-hidden">Dataset comparison</caption>
+<thead><tr><th scope="col">Dataset</th><th scope="col">Origin</th><th scope="col">Views</th><th scope="col">Duration</th><th scope="col">Dynamic</th><th scope="col">Fixed</th><th scope="col">Moving</th><th scope="col">Audio</th><th scope="col">Binaural</th><th scope="col">GeoGT</th><th scope="col">Paired edit</th></tr></thead>
+<tbody>
+<tr class="group-label"><th scope="rowgroup" colspan="11">Dynamic visual</th></tr>
+<tr><th scope="row">HyperNeRF</th><td>Real</td><td>1–2</td><td>30–60 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">Neural 3D Video</th><td>Real</td><td>18–21</td><td>10–40 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">Google Immersive</th><td>Real</td><td>41–46</td><td>0.3–30 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">DiVa-360</th><td>Real</td><td>53</td><td>5–200 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">Charge</th><td>Synth.</td><td>41</td><td>≈1–7 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">Syn4D</th><td>Synth.</td><td>8</td><td>≈ 17 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">MultiCamVideo</th><td>Synth.</td><td>10</td><td>5.4 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">StaDy4D</th><td>Synth.</td><td>9</td><td>5–30 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr>
+</tbody>
+<tbody>
+<tr class="group-label"><th scope="rowgroup" colspan="11">Spatial acoustic</th></tr>
+<tr><th scope="row">RAF</th><td>Real</td><td>Images</td><td>—</td><td><span class="no" aria-label="Not included">×</span></td><td>—</td><td>—</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">RWAVS</th><td>Real</td><td>1</td><td>10–25 min</td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">MRTD</th><td>Real</td><td>360° images</td><td>—</td><td><span class="no" aria-label="Not included">×</span></td><td>—</td><td>—</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">AcousticRooms</th><td>Synth.</td><td>Depth maps</td><td>—</td><td><span class="no" aria-label="Not included">×</span></td><td>—</td><td>—</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">SoundSpaces-PanoIR</th><td>Synth.</td><td>RGB-D panos</td><td>—</td><td><span class="no" aria-label="Not included">×</span></td><td>—</td><td>—</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">SoundSpaces-NVAS</th><td>Synth.</td><td>4 images</td><td>—</td><td><span class="no" aria-label="Not included">×</span></td><td>—</td><td>—</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+</tbody>
+<tbody>
+<tr class="group-label"><th scope="rowgroup" colspan="11">Immersive audiovisual</th></tr>
+<tr><th scope="row">FAIR-Play</th><td>Real</td><td>1</td><td>10 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">Tragic Talkers</th><td>Real</td><td>22</td><td>≈13–43 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">EasyCom</th><td>Real</td><td>1</td><td>60 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">ImViD</th><td>Real</td><td>39</td><td>1–5 min</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">Replay-NVAS</th><td>Real</td><td>8</td><td>3–8 min</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">Ego-Exo4D</th><td>Real</td><td>5–6</td><td>8 s–42 min</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">MRSAudio</th><td>Real</td><td>1–2</td><td>Mostly &lt;10 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr><th scope="row">SonoScene4D</th><td>Real</td><td>1</td><td>8 s</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td><td><span class="no" aria-label="Not included">×</span></td></tr>
+<tr class="ours"><th scope="row"><strong>SynAVID (ours)</strong></th><td>Synth.</td><td><strong>60</strong></td><td><strong>120 s</strong></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr>
+</tbody>
+</table></div>
+<details><summary>Table 2 · Activities and sounds across the eight scenes</summary>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scene coverage"><table class="paper-data text-table"><caption class="visually-hidden">Scene coverage</caption>
+<thead><tr><th scope="col"><strong>Scene</strong></th><th scope="col"><strong>Dynamics</strong></th><th scope="col"><strong>Main sounds</strong></th></tr></thead>
+<tbody>
+<tr class="group-label"><th scope="rowgroup" colspan="3">Indoor</th></tr>
+<tr><th scope="row">Concert</th><td>Performance, platforms</td><td>Piano, violin</td></tr>
+<tr><th scope="row">Apartment</th><td>Dance, furniture motion</td><td>TV, dog, robot</td></tr>
+<tr><th scope="row">Gym</th><td>Exercise, equipment use</td><td>Music, speech, impacts</td></tr>
+<tr><th scope="row">Mall</th><td>Walking, escalators</td><td>Speech, footsteps</td></tr>
+</tbody><tbody>
+<tr class="group-label"><th scope="rowgroup" colspan="3">Outdoor</th></tr>
+<tr><th scope="row">Street</th><td>Pedestrians, traffic</td><td>Engines, horns, speech</td></tr>
+<tr><th scope="row">Rural</th><td>Animals, vehicle</td><td>Calls, vehicle</td></tr>
+<tr><th scope="row">Park</th><td>Exercise, social activity</td><td>Music, speech, dogs</td></tr>
+<tr><th scope="row">Snow</th><td>Animals, vehicle</td><td>Calls, snow contact, vehicle</td></tr>
+</tbody>
+</table></div>
+</details>
+</section>
 <nav class="contents experiments" aria-label="Supplementary examples"><a href="#occlusion">Dynamic occlusion</a><a href="#listening">Spatial recordings</a><a href="#mall">Mall regions</a><a href="#editing">Concert edits</a><a href="#resources">Credits</a></nav>
 <section id="occlusion"><h2>Dynamic occlusion in Concert · Figure 6</h2>
 <p>Two listeners hear the same piano and violin performance. Compare the parked and moving panel at each listener using headphones. Switching clips keeps the playback time and volume.</p>
@@ -178,6 +236,226 @@
 <tr><th scope="row">Banquet</th><td data-label="0–10 s"><audio controls preload="none" aria-label="Banquet, 0 to 10 seconds" src="assets/listening/removal_banquet.m4a"></audio></td><td data-label="20–30 s"><audio controls preload="none" aria-label="Banquet, 20 to 30 seconds" src="assets/listening/removal_20_30_banquet.m4a"></audio></td></tr>
 </tbody></table></section>
 <section id="figures"><h2>Figures from the paper</h2><article class="paper-figure"><div><h3>From scripts to shared scene time</h3><p>Actors, objects and sound events follow one timeline. Camera and listener trajectories determine how each observer experiences the episode.</p></div><button class="enlarge" aria-label="Enlarge From scripts to shared scene time"><img loading="lazy" src="figures/scene_organization.webp" alt="Actors, objects and sound events follow one timeline. Camera and listener trajectories determine how each observer experiences the episode."></button></article><article class="paper-figure"><div><h3>Seeing and hearing the same performance</h3><p>Two Concert listeners observe the same eight seconds. Their positions, orientations and propagation paths change what each one hears.</p></div><button class="enlarge" aria-label="Enlarge Seeing and hearing the same performance"><img loading="lazy" src="figures/audiovisual_acquisition.webp" alt="Two Concert listeners observe the same eight seconds. Their positions, orientations and propagation paths change what each one hears."></button></article><article class="paper-figure"><div><h3>Reconstructing moving scenes</h3><p>Matched test frames compare the reference with novel-view reconstructions. F denotes training on fixed views and FM includes moving views.</p></div><button class="enlarge" aria-label="Enlarge Reconstructing moving scenes"><img loading="lazy" src="figures/subjective.webp" alt="Matched test frames compare the reference with novel-view reconstructions. F denotes training on fixed views and FM includes moving views."></button></article><article class="paper-figure"><div><h3>Where the Mall cameras look</h3><p>A moving shopper, a shop sign and a corridor wall receive markedly different amounts of training-view coverage. The plots track this support over time.</p></div><button class="enlarge" aria-label="Enlarge Where the Mall cameras look"><img loading="lazy" src="figures/analysis.webp" alt="A moving shopper, a shop sign and a corridor wall receive markedly different amounts of training-view coverage. The plots track this support over time."></button></article><article class="paper-figure"><div><h3>Editing a performer and moving a sound barrier</h3><p>Paired frames show removal and relocation of the violinist. The final panels compare the sound reaching two listeners as a barrier moves.</p></div><button class="enlarge" aria-label="Enlarge Editing a performer and moving a sound barrier"><img loading="lazy" src="figures/edit_occlusion.webp" alt="Paired frames show removal and relocation of the violinist. The final panels compare the sound reaching two listeners as a barrier moves."></button></article></section>
+<section id="results" class="paper-tables"><h2>Experimental results</h2>
+<article class="result-table" id="table-3">
+<h3>Table 3 · Visual reconstruction</h3>
+<p class="table-note">F uses 46 fixed training views. FM adds moving views for a total of 53 indoor or 54 outdoor views. FTGS++ initialization also varies with the training views. Scores average frames within each test trajectory, then trajectories within each group. <strong>Bold</strong> and <u>underline</u> mark the best and second-best scores per scene and metric.</p>
+<label class="scene-select" hidden>Scene <select aria-controls="results-3"><option>Concert</option><option>Apartment</option><option>Gym</option><option>Mall</option><option>Street</option><option>Rural</option><option>Park</option><option>Snow</option><option value="all">All scenes</option></select></label>
+<div id="results-3"><div class="table-scroll" tabindex="0" role="region" aria-label="Visual reconstruction"><table class="paper-data "><caption class="visually-hidden">Visual reconstruction</caption>
+<thead><tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3">Fixed test cameras</th><th scope="colgroup" colspan="3">Moving test cameras</th></tr><tr><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
+<tbody data-scene="Concert">
+<tr class="group-label"><th scope="rowgroup" colspan="7">Concert</th></tr>
+<tr><th scope="row">FTGS++<sup>F</sup></th><td><u>22.422</u></td><td>0.6218</td><td>0.5414</td><td>16.868</td><td>0.5306</td><td>0.6153</td></tr>
+<tr><th scope="row">FTGS++<sup>FM</sup></th><td>20.284</td><td>0.5691</td><td>0.6643</td><td>17.749</td><td>0.5866</td><td>0.6684</td></tr>
+<tr><th scope="row">STG<sup>FM</sup></th><td><strong>25.443</strong></td><td><strong>0.7775</strong></td><td><strong>0.2641</strong></td><td><strong>19.889</strong></td><td><strong>0.6587</strong></td><td><strong>0.3821</strong></td></tr>
+<tr><th scope="row">4C4D<sup>FM</sup></th><td>20.864</td><td><u>0.6812</u></td><td><u>0.4119</u></td><td><u>18.478</u></td><td><u>0.6178</u></td><td><u>0.5218</u></td></tr>
+</tbody>
+<tbody data-scene="Apartment">
+<tr class="group-label"><th scope="rowgroup" colspan="7">Apartment</th></tr>
+<tr><th scope="row">FTGS++<sup>F</sup></th><td>20.570</td><td>0.7810</td><td><u>0.1888</u></td><td>21.422</td><td>0.7798</td><td><u>0.1742</u></td></tr>
+<tr><th scope="row">FTGS++<sup>FM</sup></th><td><strong>22.001</strong></td><td><strong>0.8351</strong></td><td><strong>0.1518</strong></td><td><strong>22.908</strong></td><td><strong>0.8466</strong></td><td><strong>0.1324</strong></td></tr>
+<tr><th scope="row">STG<sup>FM</sup></th><td><u>21.462</u></td><td><u>0.8024</u></td><td>0.2028</td><td><u>22.178</u></td><td><u>0.8080</u></td><td>0.1810</td></tr>
+<tr><th scope="row">4C4D<sup>FM</sup></th><td>17.884</td><td>0.6239</td><td>0.4722</td><td>18.753</td><td>0.6303</td><td>0.4492</td></tr>
+</tbody>
+<tbody data-scene="Gym">
+<tr class="group-label"><th scope="rowgroup" colspan="7">Gym</th></tr>
+<tr><th scope="row">FTGS++<sup>F</sup></th><td>19.877</td><td>0.7503</td><td>0.2261</td><td>21.858</td><td>0.7917</td><td><u>0.1883</u></td></tr>
+<tr><th scope="row">FTGS++<sup>FM</sup></th><td><strong>23.346</strong></td><td><strong>0.8553</strong></td><td><strong>0.1329</strong></td><td><strong>25.403</strong></td><td><strong>0.8869</strong></td><td><strong>0.1163</strong></td></tr>
+<tr><th scope="row">STG<sup>FM</sup></th><td><u>22.713</u></td><td><u>0.8240</u></td><td><u>0.2134</u></td><td><u>24.018</u></td><td><u>0.8404</u></td><td>0.2069</td></tr>
+<tr><th scope="row">4C4D<sup>FM</sup></th><td>15.030</td><td>0.6235</td><td>0.5720</td><td>18.190</td><td>0.6976</td><td>0.4929</td></tr>
+</tbody>
+<tbody data-scene="Mall">
+<tr class="group-label"><th scope="rowgroup" colspan="7">Mall</th></tr>
+<tr><th scope="row">FTGS++<sup>F</sup></th><td>13.012</td><td>0.3555</td><td>0.5071</td><td>12.860</td><td>0.3812</td><td>0.5027</td></tr>
+<tr><th scope="row">FTGS++<sup>FM</sup></th><td><strong>18.023</strong></td><td><strong>0.6337</strong></td><td><strong>0.3029</strong></td><td><strong>17.629</strong></td><td><strong>0.6770</strong></td><td><strong>0.2849</strong></td></tr>
+<tr><th scope="row">STG<sup>FM</sup></th><td><u>17.572</u></td><td><u>0.5994</u></td><td><u>0.3846</u></td><td><u>16.899</u></td><td><u>0.6269</u></td><td><u>0.3791</u></td></tr>
+<tr><th scope="row">4C4D<sup>FM</sup></th><td>11.788</td><td>0.4106</td><td>0.8021</td><td>11.631</td><td>0.4368</td><td>0.8133</td></tr>
+</tbody>
+<tbody data-scene="Street">
+<tr class="group-label"><th scope="rowgroup" colspan="7">Street</th></tr>
+<tr><th scope="row">FTGS++<sup>F</sup></th><td><u>25.151</u></td><td><u>0.8082</u></td><td><u>0.1685</u></td><td>14.874</td><td>0.3555</td><td>0.5376</td></tr>
+<tr><th scope="row">FTGS++<sup>FM</sup></th><td><strong>26.792</strong></td><td><strong>0.8501</strong></td><td><strong>0.1377</strong></td><td><strong>21.823</strong></td><td><strong>0.7308</strong></td><td><strong>0.3115</strong></td></tr>
+<tr><th scope="row">STG<sup>FM</sup></th><td>24.973</td><td>0.7907</td><td>0.2505</td><td><u>20.532</u></td><td><u>0.6663</u></td><td><u>0.4596</u></td></tr>
+<tr><th scope="row">4C4D<sup>FM</sup></th><td>19.419</td><td>0.5868</td><td>0.5497</td><td>17.654</td><td>0.5442</td><td>0.7249</td></tr>
+</tbody>
+<tbody data-scene="Rural">
+<tr class="group-label"><th scope="rowgroup" colspan="7">Rural</th></tr>
+<tr><th scope="row">FTGS++<sup>F</sup></th><td>17.949</td><td>0.4686</td><td><u>0.3468</u></td><td>16.710</td><td>0.3636</td><td><u>0.4683</u></td></tr>
+<tr><th scope="row">FTGS++<sup>FM</sup></th><td><strong>19.905</strong></td><td><strong>0.5584</strong></td><td><strong>0.2999</strong></td><td><strong>18.841</strong></td><td><strong>0.4698</strong></td><td><strong>0.4363</strong></td></tr>
+<tr><th scope="row">STG<sup>FM</sup></th><td><u>19.267</u></td><td><u>0.4978</u></td><td>0.4320</td><td><u>17.818</u></td><td><u>0.4113</u></td><td>0.5458</td></tr>
+<tr><th scope="row">4C4D<sup>FM</sup></th><td>16.833</td><td>0.3110</td><td>0.7600</td><td>15.957</td><td>0.3104</td><td>0.7440</td></tr>
+</tbody>
+<tbody data-scene="Park">
+<tr class="group-label"><th scope="rowgroup" colspan="7">Park</th></tr>
+<tr><th scope="row">FTGS++<sup>F</sup></th><td><u>21.885</u></td><td>0.6144</td><td><u>0.2551</u></td><td>15.577</td><td>0.3631</td><td><u>0.5034</u></td></tr>
+<tr><th scope="row">FTGS++<sup>FM</sup></th><td><strong>22.132</strong></td><td><strong>0.6436</strong></td><td><strong>0.2468</strong></td><td><strong>19.407</strong></td><td><strong>0.5266</strong></td><td><strong>0.4068</strong></td></tr>
+<tr><th scope="row">STG<sup>FM</sup></th><td>21.092</td><td><u>0.6402</u></td><td>0.3306</td><td><u>18.745</u></td><td><u>0.5002</u></td><td>0.5068</td></tr>
+<tr><th scope="row">4C4D<sup>FM</sup></th><td>15.643</td><td>0.4319</td><td>0.6635</td><td>15.158</td><td>0.3648</td><td>0.8225</td></tr>
+</tbody>
+<tbody data-scene="Snow">
+<tr class="group-label"><th scope="rowgroup" colspan="7">Snow</th></tr>
+<tr><th scope="row">FTGS++<sup>F</sup></th><td>20.309</td><td>0.7914</td><td>0.2307</td><td>13.985</td><td>0.5714</td><td>0.4713</td></tr>
+<tr><th scope="row">FTGS++<sup>FM</sup></th><td><u>22.216</u></td><td><strong>0.8649</strong></td><td><strong>0.1677</strong></td><td><strong>17.970</strong></td><td><strong>0.7626</strong></td><td><strong>0.2992</strong></td></tr>
+<tr><th scope="row">STG<sup>FM</sup></th><td><strong>22.659</strong></td><td><u>0.8217</u></td><td><u>0.2300</u></td><td><u>17.864</u></td><td><u>0.7408</u></td><td><u>0.3241</u></td></tr>
+<tr><th scope="row">4C4D<sup>FM</sup></th><td>18.100</td><td>0.6984</td><td>0.4192</td><td>14.775</td><td>0.6308</td><td>0.5234</td></tr>
+</tbody>
+</table></div></div>
+</article>
+<article class="result-table" id="table-4">
+<h3>Table 4 · Binaural audio reconstruction</h3>
+<p class="table-note">Errors at held-out fixed listeners use a synchronized mixture from another view. Binaural copy preserves the input channels. DPAM and CDPAM use mono fold-downs. Lower is better for all metrics. <strong>Bold</strong> and <u>underline</u> mark the best and second-best scores.</p>
+<label class="scene-select" hidden>Scene <select aria-controls="results-4"><option>Concert</option><option>Apartment</option><option>Gym</option><option>Mall</option><option>Street</option><option>Rural</option><option>Park</option><option>Snow</option><option value="all">All scenes</option></select></label>
+<div id="results-4"><div class="table-scroll" tabindex="0" role="region" aria-label="Binaural audio reconstruction"><table class="paper-data "><caption class="visually-hidden">Binaural audio reconstruction</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">MAG</th><th scope="col">ENV</th><th scope="col">LRE (dB)</th><th scope="col">RTE (s)</th><th scope="col">STFT</th><th scope="col">MSE (×10³)</th><th scope="col">DPAM</th><th scope="col">CDPAM</th></tr></thead>
+<tbody data-scene="Concert">
+<tr class="group-label"><th scope="rowgroup" colspan="9">Concert</th></tr>
+<tr><th scope="row">AudioGS</th><td>0.1447</td><td>0.06541</td><td>1.871</td><td>0.0337</td><td>206.15</td><td>3.200</td><td><strong>3.6573</strong></td><td><strong>0.15566</strong></td></tr>
+<tr><th scope="row">ViGAS</th><td><strong>0.1132</strong></td><td><strong>0.05708</strong></td><td><strong>1.008</strong></td><td><strong>0.0281</strong></td><td><strong>189.30</strong></td><td><strong>2.725</strong></td><td>3.8276</td><td>0.66120</td></tr>
+<tr><th scope="row">AV-Cloud</th><td><u>0.1310</u></td><td><u>0.06193</u></td><td><u>1.246</u></td><td><u>0.0288</u></td><td><u>202.92</u></td><td><u>3.046</u></td><td><u>3.7004</u></td><td><u>0.15615</u></td></tr>
+<tr><th scope="row">Binaural copy</th><td>0.1634</td><td>0.07386</td><td>1.971</td><td>0.0358</td><td>224.69</td><td>3.747</td><td>3.7031</td><td>0.16021</td></tr>
+</tbody>
+<tbody data-scene="Apartment">
+<tr class="group-label"><th scope="rowgroup" colspan="9">Apartment</th></tr>
+<tr><th scope="row">AudioGS</th><td><u>0.0918</u></td><td>0.04138</td><td>0.796</td><td><u>0.0298</u></td><td><u>148.14</u></td><td><u>1.966</u></td><td><u>3.6566</u></td><td><strong>0.15483</strong></td></tr>
+<tr><th scope="row">ViGAS</th><td><strong>0.0772</strong></td><td><strong>0.03684</strong></td><td><strong>0.555</strong></td><td><strong>0.0272</strong></td><td>148.68</td><td>1.989</td><td>3.7772</td><td>1.04410</td></tr>
+<tr><th scope="row">AV-Cloud</th><td>0.0921</td><td><u>0.03882</u></td><td><u>0.698</u></td><td>0.0310</td><td><strong>140.07</strong></td><td><strong>1.746</strong></td><td>3.7567</td><td>0.25978</td></tr>
+<tr><th scope="row">Binaural copy</th><td>0.1040</td><td>0.04383</td><td>0.949</td><td>0.0299</td><td>152.88</td><td>2.108</td><td><strong>3.6552</strong></td><td><u>0.19700</u></td></tr>
+</tbody>
+<tbody data-scene="Gym">
+<tr class="group-label"><th scope="rowgroup" colspan="9">Gym</th></tr>
+<tr><th scope="row">AudioGS</th><td>0.0732</td><td><u>0.02380</u></td><td>0.743</td><td>0.0338</td><td><u>71.61</u></td><td>0.484</td><td><strong>3.7549</strong></td><td><strong>0.21796</strong></td></tr>
+<tr><th scope="row">ViGAS</th><td><strong>0.0615</strong></td><td><strong>0.02180</strong></td><td><u>0.658</u></td><td><u>0.0283</u></td><td><strong>66.99</strong></td><td><strong>0.432</strong></td><td>4.0117</td><td>1.25600</td></tr>
+<tr><th scope="row">AV-Cloud</th><td><u>0.0667</u></td><td>0.02383</td><td><strong>0.623</strong></td><td><strong>0.0268</strong></td><td>71.85</td><td><u>0.480</u></td><td>3.8734</td><td>0.23328</td></tr>
+<tr><th scope="row">Binaural copy</th><td>0.0758</td><td>0.02444</td><td>0.771</td><td>0.0333</td><td>72.92</td><td>0.499</td><td><u>3.8107</u></td><td><u>0.23213</u></td></tr>
+</tbody>
+<tbody data-scene="Mall">
+<tr class="group-label"><th scope="rowgroup" colspan="9">Mall</th></tr>
+<tr><th scope="row">AudioGS</th><td>0.1314</td><td>0.04377</td><td>1.449</td><td><strong>0.0714</strong></td><td>105.83</td><td>0.949</td><td><u>3.9014</u></td><td><strong>0.24507</strong></td></tr>
+<tr><th scope="row">ViGAS</th><td><strong>0.1055</strong></td><td><strong>0.03582</strong></td><td><u>1.165</u></td><td>0.0816</td><td><strong>80.79</strong></td><td><strong>0.587</strong></td><td>3.9555</td><td>1.22420</td></tr>
+<tr><th scope="row">AV-Cloud</th><td><u>0.1087</u></td><td><u>0.03629</u></td><td><strong>1.066</strong></td><td>0.1027</td><td><u>85.34</u></td><td><u>0.628</u></td><td>4.0022</td><td>0.26779</td></tr>
+<tr><th scope="row">Binaural copy</th><td>0.1338</td><td>0.04577</td><td>1.568</td><td><u>0.0776</u></td><td>108.30</td><td>0.998</td><td><strong>3.8639</strong></td><td><u>0.24631</u></td></tr>
+</tbody>
+<tbody data-scene="Street">
+<tr class="group-label"><th scope="rowgroup" colspan="9">Street</th></tr>
+<tr><th scope="row">AudioGS</th><td>0.0280</td><td>0.00675</td><td>2.359</td><td>0.0523</td><td>16.94</td><td>0.02177</td><td><strong>3.9018</strong></td><td><u>0.38975</u></td></tr>
+<tr><th scope="row">ViGAS</th><td><strong>0.0199</strong></td><td><strong>0.00519</strong></td><td><strong>1.168</strong></td><td><strong>0.0382</strong></td><td><strong>13.36</strong></td><td><strong>0.01448</strong></td><td>3.9517</td><td><strong>0.22257</strong></td></tr>
+<tr><th scope="row">AV-Cloud</th><td><u>0.0219</u></td><td><u>0.00540</u></td><td><u>1.419</u></td><td><u>0.0439</u></td><td><u>14.71</u></td><td><u>0.01709</u></td><td>4.0737</td><td>0.44165</td></tr>
+<tr><th scope="row">Binaural copy</th><td>0.0312</td><td>0.00787</td><td>2.420</td><td>0.0561</td><td>18.83</td><td>0.02610</td><td><u>3.9252</u></td><td>0.42361</td></tr>
+</tbody>
+<tbody data-scene="Rural">
+<tr class="group-label"><th scope="rowgroup" colspan="9">Rural</th></tr>
+<tr><th scope="row">AudioGS</th><td>0.0222</td><td>0.00530</td><td>3.702</td><td><strong>0.0432</strong></td><td>12.34</td><td>0.02271</td><td><u>3.6817</u></td><td><u>0.19429</u></td></tr>
+<tr><th scope="row">ViGAS</th><td><strong>0.0182</strong></td><td><strong>0.00439</strong></td><td><u>2.872</u></td><td>0.0540</td><td><strong>10.42</strong></td><td><strong>0.01566</strong></td><td><strong>3.6695</strong></td><td><strong>0.18888</strong></td></tr>
+<tr><th scope="row">AV-Cloud</th><td><u>0.0196</u></td><td><u>0.00467</u></td><td><strong>2.544</strong></td><td>0.0632</td><td><u>11.34</u></td><td><u>0.01763</u></td><td>3.7695</td><td>0.26065</td></tr>
+<tr><th scope="row">Binaural copy</th><td>0.0256</td><td>0.00607</td><td>3.724</td><td><u>0.0435</u></td><td>13.77</td><td>0.02899</td><td>3.7129</td><td>0.19979</td></tr>
+</tbody>
+<tbody data-scene="Park">
+<tr class="group-label"><th scope="rowgroup" colspan="9">Park</th></tr>
+<tr><th scope="row">AudioGS</th><td>0.0490</td><td>0.01338</td><td>1.961</td><td>0.0613</td><td>32.73</td><td>0.09613</td><td><u>3.8707</u></td><td>0.23156</td></tr>
+<tr><th scope="row">ViGAS</th><td><strong>0.0344</strong></td><td><strong>0.00913</strong></td><td><u>1.374</u></td><td><strong>0.0498</strong></td><td><strong>23.49</strong></td><td><strong>0.05265</strong></td><td><strong>3.8645</strong></td><td><strong>0.14499</strong></td></tr>
+<tr><th scope="row">AV-Cloud</th><td><u>0.0388</u></td><td><u>0.00970</u></td><td><strong>1.270</strong></td><td><u>0.0601</u></td><td><u>26.04</u></td><td><u>0.06055</u></td><td>3.9648</td><td><u>0.21445</u></td></tr>
+<tr><th scope="row">Binaural copy</th><td>0.0635</td><td>0.01941</td><td>2.120</td><td>0.0629</td><td>41.62</td><td>0.14419</td><td>3.8834</td><td>0.26267</td></tr>
+</tbody>
+<tbody data-scene="Snow">
+<tr class="group-label"><th scope="rowgroup" colspan="9">Snow</th></tr>
+<tr><th scope="row">AudioGS</th><td>0.0181</td><td>0.00743</td><td>4.897</td><td><strong>0.0496</strong></td><td>16.95</td><td>0.17798</td><td><strong>3.7080</strong></td><td><strong>0.20177</strong></td></tr>
+<tr><th scope="row">ViGAS</th><td><strong>0.0121</strong></td><td><strong>0.00425</strong></td><td><u>3.805</u></td><td>0.0794</td><td><strong>11.26</strong></td><td><u>0.06485</u></td><td>3.8747</td><td>0.22305</td></tr>
+<tr><th scope="row">AV-Cloud</th><td><u>0.0157</u></td><td><u>0.00483</u></td><td><strong>3.550</strong></td><td>0.0841</td><td><u>11.91</u></td><td><strong>0.06000</strong></td><td>3.8664</td><td>0.37259</td></tr>
+<tr><th scope="row">Binaural copy</th><td>0.0211</td><td>0.00946</td><td>5.292</td><td><u>0.0522</u></td><td>20.14</td><td>0.26047</td><td><u>3.7585</u></td><td><u>0.22046</u></td></tr>
+</tbody>
+</table></div></div>
+</article>
+<article class="result-table" id="table-5">
+<h3>Table 5 · Concert visual editing</h3>
+<p class="table-note">Four fixed views over 0–10 s at 1280 × 720. Mask PSNR uses the target silhouette for removal and the union of both positions for relocation. Shadows are excluded from the mask. ProPainter is used for removal and ReVideo for relocation.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Concert visual editing"><table class="paper-data "><caption class="visually-hidden">Concert visual editing</caption>
+<thead><tr><th rowspan="2" scope="col">Method</th><th rowspan="2" scope="col">Output</th><th colspan="4" scope="colgroup">Removal</th><th colspan="4" scope="colgroup">Relocation</th></tr><tr><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">Mask PSNR ↑</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">Mask PSNR ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">Input video</th><td>Unedited</td><td>23.182</td><td>0.8784</td><td>0.0684</td><td>8.391</td><td>22.879</td><td>0.8747</td><td>0.0763</td><td>8.597</td></tr>
+<tr><th scope="row">ProPainter / ReVideo</th><td>Edited</td><td>25.405</td><td>0.8848</td><td>0.0599</td><td>12.196</td><td>25.252</td><td>0.7369</td><td>0.1287</td><td>18.505</td></tr>
+<tr><th scope="row">FTGS++</th><td>Unedited</td><td>22.474</td><td>0.8018</td><td>0.1692</td><td>8.554</td><td>22.237</td><td>0.7984</td><td>0.1759</td><td>8.763</td></tr>
+<tr><th scope="row">FTGS++</th><td>Edited</td><td>23.727</td><td>0.8061</td><td>0.1649</td><td>11.151</td><td>23.566</td><td>0.8038</td><td>0.1669</td><td>11.444</td></tr>
+<tr><th scope="row">TRASE</th><td>Unedited</td><td>22.448</td><td>0.8209</td><td>0.1301</td><td>8.474</td><td>22.189</td><td>0.8173</td><td>0.1371</td><td>8.670</td></tr>
+<tr><th scope="row">TRASE</th><td>Edited</td><td>25.482</td><td>0.8373</td><td>0.1042</td><td>17.787</td><td>25.311</td><td>0.8350</td><td>0.1058</td><td>17.770</td></tr>
+</tbody>
+</table></div>
+</article>
+<article class="result-table" id="table-6">
+<h3>Table 6 · Concert audio removal</h3>
+<p class="table-note">Four-view means against the original piano stem after violin removal. Unchanged uses the input mixture and Silence uses zero output. Lower is better.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Concert audio removal"><table class="paper-data "><caption class="visually-hidden">Concert audio removal</caption>
+<thead><tr><th scope="col">Time</th><th scope="col">Method</th><th scope="col">MAG ↓</th><th scope="col">LRE (dB) ↓</th><th scope="col">MR-STFT ↓</th><th scope="col">ILD (dB) ↓</th><th scope="col">IPD (rad) ↓</th></tr></thead>
+<tbody>
+<tr><th scope="row">0–10 s</th><td>Unchanged</td><td>0.10090</td><td>1.30209</td><td>6.78894</td><td>1.62532</td><td>0.13382</td></tr>
+<tr><th scope="row">0–10 s</th><td>SmartDJ</td><td>0.07734</td><td>3.85581</td><td>5.40598</td><td>6.54081</td><td>1.41593</td></tr>
+<tr><th scope="row">0–10 s</th><td>Banquet</td><td>0.10072</td><td>1.30032</td><td>6.78272</td><td>1.62508</td><td>0.13381</td></tr>
+<tr><th scope="row">0–10 s</th><td>Silence</td><td>0.01296</td><td>–</td><td>1.05214</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">20–30 s</th><td>Unchanged</td><td>0.06298</td><td>0.21442</td><td>1.30935</td><td>0.44705</td><td>0.05603</td></tr>
+<tr><th scope="row">20–30 s</th><td>SmartDJ</td><td>0.18376</td><td>3.56959</td><td>1.60936</td><td>5.53048</td><td>1.36872</td></tr>
+<tr><th scope="row">20–30 s</th><td>Banquet</td><td>0.06297</td><td>0.21449</td><td>1.30920</td><td>0.44736</td><td>0.05605</td></tr>
+<tr><th scope="row">20–30 s</th><td>Silence</td><td>0.23699</td><td>–</td><td>2.57097</td><td>–</td><td>–</td></tr>
+</tbody>
+</table></div>
+</article>
+<details class="supp-tables"><summary>Supplementary experimental results</summary>
+<article class="result-table" id="table-s4">
+<h3>Table S4 · Regional support in Mall</h3>
+<p class="table-note">Training support is integrated over 120 s and all 53 training views. The local weight at 68 s measures how much Gaussians centered in each region contribute to the rendered image.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Regional support in Mall"><table class="paper-data "><caption class="visually-hidden">Regional support in Mall</caption>
+<thead><tr><th scope="col">Region</th><th scope="col">Support (pixel-seconds)</th><th scope="col">Local weight F (%)</th><th scope="col">Local weight FM (%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Man in red plaid</th><td>1,130.5–1,612</td><td>0.46</td><td>6.87</td></tr>
+<tr><th scope="row">Woman in black</th><td>12,414.5–20,780.5</td><td>1.27</td><td>5.35</td></tr>
+<tr><th scope="row">Shop sign</th><td>9,051,281.5</td><td>49.34</td><td>52.85</td></tr>
+<tr><th scope="row">Corridor wall</th><td>18,896</td><td>0.00</td><td>0.10</td></tr>
+</tbody>
+</table></div>
+</article>
+<article class="result-table" id="table-s6">
+<h3>Table S6 · Preservation outside the edited silhouette</h3>
+<p class="table-note">PSNR pools pixels across four views, including surfaces with changes in shadows or reflections. Positive changes indicate closer agreement with the edited reference.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Preservation outside the edited silhouette"><table class="paper-data "><caption class="visually-hidden">Preservation outside the edited silhouette</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">Method</th><th scope="col">Unedited (dB)</th><th scope="col">Edited (dB)</th><th scope="col">Change (dB)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Removal</th><td>ProPainter</td><td>27.80</td><td>27.98</td><td>+0.19</td></tr>
+<tr><th scope="row">Removal</th><td>FTGS++</td><td>25.77</td><td>25.83</td><td>+0.07</td></tr>
+<tr><th scope="row">Removal</th><td>TRASE</td><td>25.80</td><td>25.99</td><td>+0.18</td></tr>
+<tr><th scope="row">Relocation</th><td>ReVideo</td><td>27.60</td><td>25.69</td><td>-1.91</td></tr>
+<tr><th scope="row">Relocation</th><td>FTGS++</td><td>25.67</td><td>25.74</td><td>+0.07</td></tr>
+<tr><th scope="row">Relocation</th><td>TRASE</td><td>25.68</td><td>25.87</td><td>+0.19</td></tr>
+</tbody>
+</table></div>
+</article>
+<article class="result-table" id="table-s7">
+<h3>Table S7 · Sound energy with a moving panel</h3>
+<p class="table-note">Changes in response energy during the piano hold (21.5 and 22.0 s) and violin hold (24.0 and 24.5 s). A fully blocked direct path gives zero direct energy (−∞ dB).</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Sound energy with a moving panel"><table class="paper-data "><caption class="visually-hidden">Sound energy with a moving panel</caption>
+<thead><tr><th scope="col">Hold</th><th scope="col">Listener</th><th scope="col">Source</th><th scope="col">Direct (dB)</th><th scope="col">Reflected (dB)</th><th scope="col">Total (dB)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Piano</th><td>Main</td><td>Piano</td><td>-18.622</td><td>+0.080</td><td>-3.258</td></tr>
+<tr><th scope="row">Piano</th><td>Main</td><td>Violin</td><td>0</td><td>+0.449</td><td>+0.165</td></tr>
+<tr><th scope="row">Piano</th><td>Control</td><td>Piano</td><td>0</td><td>-0.099</td><td>-0.050</td></tr>
+<tr><th scope="row">Piano</th><td>Control</td><td>Violin</td><td>0</td><td>+0.027</td><td>+0.010</td></tr>
+<tr><th scope="row">Violin</th><td>Main</td><td>Piano</td><td>0</td><td>+0.011</td><td>+0.005</td></tr>
+<tr><th scope="row">Violin</th><td>Main</td><td>Violin</td><td>-∞</td><td>-0.513</td><td>-5.003</td></tr>
+<tr><th scope="row">Violin</th><td>Control</td><td>Piano</td><td>0</td><td>-0.126</td><td>-0.063</td></tr>
+<tr><th scope="row">Violin</th><td>Control</td><td>Violin</td><td>0</td><td>+0.002</td><td>+0.001</td></tr>
+</tbody>
+</table></div>
+</article>
+<article class="result-table" id="table-s8">
+<h3>Table S8 · Reflection accuracy and computation time</h3>
+<p class="table-note">Absolute differences use the 30 Hz reference and 60 shared off-grid frames. Timings cover three seconds of Concert audio. WAV time includes the solve and synthesis through writing the binaural clip.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reflection accuracy and computation time"><table class="paper-data "><caption class="visually-hidden">Reflection accuracy and computation time</caption>
+<thead><tr><th scope="col">Rate (Hz)</th><th scope="col">States</th><th scope="col">Median difference (dB)</th><th scope="col">P95 difference (dB)</th><th scope="col">Solve (s)</th><th scope="col">WAV (s)</th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>7</td><td>0.048</td><td>0.320</td><td>17.53</td><td>27.42</td></tr>
+<tr><th scope="row">10</th><td>31</td><td>0.012</td><td>0.404</td><td>75.97</td><td>98.05</td></tr>
+<tr><th scope="row">30</th><td>91</td><td>—</td><td>—</td><td>223.47</td><td>276.72</td></tr>
+</tbody>
+</table></div>
+</article>
+</details></section>
 <footer id="resources"><details><summary>Audio credits</summary>
 <ul>
 <li>The Park loudspeaker plays Cold Funk and Funkorama by Kevin MacLeod (incompetech.com), CC BY 4.0. Excerpts were mixed to mono, faded, and gain-adjusted.<small class="credit-sources">Cold Funk: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100499<br>Funkorama: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100474<br>CC BY 4.0: https://creativecommons.org/licenses/by/4.0/</small></li>

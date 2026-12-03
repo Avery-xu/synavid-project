@@ -58,3 +58,16 @@ for (const button of document.querySelectorAll('.enlarge')) {
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();
 });
+
+for (const label of document.querySelectorAll('.scene-select')) {
+  const select = label.querySelector('select');
+  const groups = document.getElementById(select.getAttribute('aria-controls')).querySelectorAll('tbody[data-scene]');
+  function showScene() {
+    for (const group of groups) {
+      group.hidden = select.value !== 'all' && group.dataset.scene !== select.value;
+    }
+  }
+  select.addEventListener('change', showScene);
+  showScene();
+  label.hidden = false;
+}
