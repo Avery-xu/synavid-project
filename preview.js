@@ -55,11 +55,10 @@ function setReelControls() {
   toggleReel.textContent = reel.paused ? 'Play' : 'Pause';
   toggleReel.setAttribute('aria-label', (reel.paused ? 'Play' : 'Pause') + ' background film');
 }
-const reelPlaylist = 'reel-1080p/index.m3u8';
 const hdSwitch = document.getElementById('reel-hd');
-const fastReel = 'immersive01-720p.mp4?v=fast2';
-let activeQuality;
-let wantsHD = false;
+const compatibilityClip = 'immersive01-720p.mp4?v=compact';
+let sourceMode;
+let requestedHD = false;
 let hlsPlayer;
 let libraryPromise;
 let switchNumber = 0;
@@ -91,49 +90,52 @@ function detachPlayer() {
     hlsPlayer = null;
   }
 }
-function useFastReel() {
-  if (activeQuality === 'fast') return;
-  detachPlayer();
-  activeQuality = 'fast';
-  if (resumeAt > 0) reel.preload = 'metadata';
-  reel.src = fastReel;
-  playReelIfWanted();
-}
 function setHD(enabled) {
-  wantsHD = enabled;
+  requestedHD = enabled;
   hdSwitch.setAttribute('aria-pressed', String(enabled));
+}
+function useCompatibilityClip() {
+  if (sourceMode === 'mp4') return;
+  detachPlayer();
+  setHD(false);
+  sourceMode = 'mp4';
+  reel.preload = 'metadata';
+  reel.src = compatibilityClip;
+  playReelIfWanted();
 }
 async function selectQuality(hd) {
   const request = ++switchNumber;
+  const playlist = hd ? 'reel-1080p/index.m3u8' : 'reel-720p/index.m3u8';
   setHD(hd);
-  if (!hd) {
-    useFastReel();
-    return;
+  sourceMode = 'loading';
+  function recover() {
+    if (request !== switchNumber) return;
+    if (hd) selectQuality(false);
+    else useCompatibilityClip();
   }
   try {
+    if (location.protocol === 'file:') return useCompatibilityClip();
     const nativeHLS = Boolean(reel.canPlayType('application/vnd.apple.mpegurl'));
     const Library = nativeHLS ? null : await loadHlsLibrary();
     if (request !== switchNumber) return;
-    if (!nativeHLS && !Library?.isSupported()) throw new Error('HLS unavailable');
+    if (!nativeHLS && !Library?.isSupported()) return useCompatibilityClip();
     detachPlayer();
     if (nativeHLS) {
-      activeQuality = 'native-hd';
-      reel.src = reelPlaylist;
-      reel.load();
+      sourceMode = 'native';
+      reel.preload = 'metadata';
+      reel.src = playlist;
       playReelIfWanted();
       return;
     }
-    activeQuality = 'hd';
-    const instance = new Library({startPosition: resumeAt, maxBufferLength: 12, maxMaxBufferLength: 20, backBufferLength: 8});
+    sourceMode = 'hls';
+    const instance = new Library({startPosition: resumeAt, maxBufferLength: 10, maxMaxBufferLength: 16, backBufferLength: 8});
     hlsPlayer = instance;
-    instance.on(Library.Events.MEDIA_ATTACHED, () => instance.loadSource(reelPlaylist));
+    instance.on(Library.Events.MEDIA_ATTACHED, () => instance.loadSource(playlist));
     instance.on(Library.Events.MANIFEST_PARSED, playReelIfWanted);
-    instance.on(Library.Events.ERROR, (_, data) => {
-      if (data.fatal && request === switchNumber) selectQuality(false);
-    });
+    instance.on(Library.Events.ERROR, (_, data) => { if (data.fatal) recover(); });
     instance.attachMedia(reel);
   } catch {
-    if (request === switchNumber) selectQuality(false);
+    recover();
   }
 }
 reel.addEventListener('loadedmetadata', () => {
@@ -143,13 +145,15 @@ reel.addEventListener('loadedmetadata', () => {
   if (target > 0) reel.currentTime = target;
 });
 reel.addEventListener('error', () => {
-  if (activeQuality === 'native-hd') selectQuality(false);
+  if (sourceMode !== 'native') return;
+  if (requestedHD) selectQuality(false);
+  else useCompatibilityClip();
 });
-hdSwitch.addEventListener('click', () => selectQuality(!wantsHD));
+hdSwitch.addEventListener('click', () => selectQuality(!requestedHD));
 function applyReelPlayback() {
   if (!wantsReel || document.hidden) reel.pause();
-  else if (!activeQuality) useFastReel();
-  else playReelIfWanted();
+  else if (!sourceMode) selectQuality(false);
+  else if (sourceMode !== 'loading') playReelIfWanted();
 }
 toggleReel.addEventListener('click', () => {
   wantsReel = reel.paused;
