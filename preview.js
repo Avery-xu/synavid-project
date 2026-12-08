@@ -115,15 +115,18 @@ async function selectQuality(hd) {
   }
   try {
     if (location.protocol === 'file:') return useCompatibilityClip();
-    const nativeHLS = Boolean(reel.canPlayType('application/vnd.apple.mpegurl'));
-    const Library = nativeHLS ? null : await loadHlsLibrary();
+    const supportsNative = Boolean(reel.canPlayType('application/vnd.apple.mpegurl'));
+    // MediaSource can request the HD fragment at the playhead before fetching any video.
+    const preferMSE = hd && window.MediaSource?.isTypeSupported('video/mp4; codecs="avc1.42E01E"');
+    const Library = (!supportsNative || preferMSE) ? await loadHlsLibrary() : null;
     if (request !== switchNumber) return;
+    const nativeHLS = supportsNative && !Library?.isSupported();
     if (!nativeHLS && !Library?.isSupported()) return useCompatibilityClip();
     detachPlayer();
     if (nativeHLS) {
       sourceMode = 'native';
       reel.preload = 'metadata';
-      reel.src = playlist;
+      reel.src = resumeAt > 0 ? playlist + '#t=' + resumeAt.toFixed(3) : playlist;
       playReelIfWanted();
       return;
     }
