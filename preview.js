@@ -24,6 +24,7 @@ choices.addEventListener('change', () => {
   const listener = position === 'cam45' ? 'Fixed listener' : 'Moving listener';
   waiting = { file, time: waiting?.time ?? player.currentTime,
               playing: waiting?.playing ?? (!player.paused && !player.ended) };
+  player.preload = 'metadata';
   player.src = file;
   still.src = 'stills/' + position + '.jpg';
   still.alt = 'Concert stage at 45 seconds from the ' + listener.toLowerCase();
@@ -55,40 +56,99 @@ function setReelControls() {
   toggleReel.setAttribute('aria-label', (reel.paused ? 'Play' : 'Pause') + ' background film');
 }
 const reelPlaylist = 'reel-1080p/index.m3u8';
-let reelSource;
+const hdSwitch = document.getElementById('reel-hd');
+const fastReel = 'immersive01-720p.mp4?v=fast1';
+let activeQuality;
+let wantsHD = false;
 let hlsPlayer;
+let libraryPromise;
+let switchNumber = 0;
+let resumeAt = null;
+
 function playReelIfWanted() {
   if (wantsReel && !document.hidden) reel.play().catch(setReelControls);
 }
-function useCompatibilityClip() {
-  if (reelSource === 'mp4') return;
-  const time = reel.currentTime;
-  reelSource = 'mp4';
-  if (hlsPlayer) hlsPlayer.destroy();
-  reel.src = 'immersive01-720p.mp4';
-  if (time > 0) reel.addEventListener('loadedmetadata', () => { reel.currentTime = time; }, {once: true});
-  playReelIfWanted();
+function loadHlsLibrary() {
+  if (window.Hls) return Promise.resolve(window.Hls);
+  if (!libraryPromise) {
+    libraryPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'vendor/hls.js-1.6.13/hls.light.min.js';
+      script.onload = () => resolve(window.Hls);
+      script.onerror = reject;
+      document.head.append(script);
+    }).catch(error => {
+      libraryPromise = null;
+      throw error;
+    });
+  }
+  return libraryPromise;
 }
-function loadBackground() {
-  if (location.protocol !== 'file:' && window.Hls?.isSupported()) {
-    reelSource = 'hls';
-    hlsPlayer = new Hls({maxBufferLength: 12, maxMaxBufferLength: 20, backBufferLength: 8});
-    hlsPlayer.on(Hls.Events.MEDIA_ATTACHED, () => hlsPlayer.loadSource(reelPlaylist));
-    hlsPlayer.on(Hls.Events.MANIFEST_PARSED, playReelIfWanted);
-    hlsPlayer.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) useCompatibilityClip(); });
-    hlsPlayer.attachMedia(reel);
-  } else if (location.protocol !== 'file:' && reel.canPlayType('application/vnd.apple.mpegurl')) {
-    reelSource = 'native-hls';
-    reel.addEventListener('error', useCompatibilityClip, {once: true});
-    reel.src = reelPlaylist;
-    playReelIfWanted();
-  } else {
-    useCompatibilityClip();
+function detachPlayer() {
+  resumeAt = resumeAt ?? reel.currentTime;
+  if (hlsPlayer) {
+    hlsPlayer.destroy();
+    hlsPlayer = null;
   }
 }
+function useFastReel() {
+  if (activeQuality === 'fast') return;
+  detachPlayer();
+  activeQuality = 'fast';
+  if (resumeAt > 0) reel.preload = 'metadata';
+  reel.src = fastReel;
+  playReelIfWanted();
+}
+function setHD(enabled) {
+  wantsHD = enabled;
+  hdSwitch.setAttribute('aria-pressed', String(enabled));
+}
+async function selectQuality(hd) {
+  const request = ++switchNumber;
+  setHD(hd);
+  if (!hd) {
+    useFastReel();
+    return;
+  }
+  try {
+    const nativeHLS = Boolean(reel.canPlayType('application/vnd.apple.mpegurl'));
+    const Library = nativeHLS ? null : await loadHlsLibrary();
+    if (request !== switchNumber) return;
+    if (!nativeHLS && !Library?.isSupported()) throw new Error('HLS unavailable');
+    detachPlayer();
+    if (nativeHLS) {
+      activeQuality = 'native-hd';
+      reel.src = reelPlaylist;
+      reel.load();
+      playReelIfWanted();
+      return;
+    }
+    activeQuality = 'hd';
+    const instance = new Library({startPosition: resumeAt, maxBufferLength: 12, maxMaxBufferLength: 20, backBufferLength: 8});
+    hlsPlayer = instance;
+    instance.on(Library.Events.MEDIA_ATTACHED, () => instance.loadSource(reelPlaylist));
+    instance.on(Library.Events.MANIFEST_PARSED, playReelIfWanted);
+    instance.on(Library.Events.ERROR, (_, data) => {
+      if (data.fatal && request === switchNumber) selectQuality(false);
+    });
+    instance.attachMedia(reel);
+  } catch {
+    if (request === switchNumber) selectQuality(false);
+  }
+}
+reel.addEventListener('loadedmetadata', () => {
+  if (resumeAt === null) return;
+  const target = resumeAt;
+  resumeAt = null;
+  if (target > 0) reel.currentTime = target;
+});
+reel.addEventListener('error', () => {
+  if (activeQuality === 'native-hd') selectQuality(false);
+});
+hdSwitch.addEventListener('click', () => selectQuality(!wantsHD));
 function applyReelPlayback() {
   if (!wantsReel || document.hidden) reel.pause();
-  else if (!reelSource) loadBackground();
+  else if (!activeQuality) useFastReel();
   else playReelIfWanted();
 }
 toggleReel.addEventListener('click', () => {

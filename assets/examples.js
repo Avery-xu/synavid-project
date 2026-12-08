@@ -22,6 +22,7 @@ form.addEventListener("change", () => {
   const time = pendingClip ? pendingClip.time : clip.currentTime;
   const playing = pendingClip ? pendingClip.playing : !clip.paused && !clip.ended;
   pendingClip = {url, time, playing};
+  clip.preload = "metadata";
   clip.src = url;
 });
 
@@ -49,7 +50,7 @@ const caption = document.getElementById('image-caption');
 for (const button of document.querySelectorAll('.enlarge')) {
   button.addEventListener('click', () => {
     const image = button.querySelector('img');
-    fullImage.src = image.src;
+    fullImage.src = image.dataset.fullSrc || image.src;
     fullImage.alt = image.alt;
     caption.textContent = image.alt;
     viewer.showModal();
