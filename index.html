@@ -2,11 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SynAVID · Immersive audiovisual scenes</title><meta name="description" content="Eight dynamic scenes observed from moving and fixed cameras, each paired with spatial audio.">
 <link rel="icon" type="image/png" sizes="256x256" href="assets/synavid-mark.png">
-<link rel="stylesheet" href="assets/review.css"><link rel="stylesheet" href="project.css"><script defer src="assets/examples.js"></script></head>
+<link rel="stylesheet" href="assets/review.css"><link rel="stylesheet" href="project.css"><script defer src="assets/examples.js"></script><link rel="stylesheet" href="preview.css"><script defer src="vendor/hls.js-1.6.13/hls.light.min.js"></script><script defer src="preview.js"></script></head>
 <body><a class="skip" href="#overview-section">Skip to scene tour</a>
-<div class="mast"><a class="word" href="#top">SynAVID</a><nav aria-label="Main navigation"><a href="#abstract">Abstract</a><a href="#overview-section">Demos</a><a href="#dataset-comparison">Datasets</a><a href="#figures">Figures</a><a href="#results">Results</a></nav></div>
+<div class="scenery" aria-hidden="true"><template id="reel-template"><video id="scene-reel" muted playsinline loop preload="none" poster="stills/scene-cover.jpg" aria-hidden="true"></video></template></div>
+<div class="mast"><a class="word" href="#top">SynAVID</a><nav aria-label="Main navigation"><a href="#abstract">Abstract</a><a href="#overview-section">Demos</a><a href="#listening">Listen</a><a href="#dataset-comparison">Datasets</a><a href="#figures">Figures</a><a href="#results">Results</a></nav></div>
 <main class="showcase" id="top">
-<header class="intro"><h1><img src="assets/synavid-mark.png" alt="" width="256" height="256">SynAVID</h1><p>A Synthetic Audio-Visual Immersive Dataset of Dynamic Scenes</p>
+<header class="intro scene-hero"><h1><img src="assets/synavid-mark.png" alt="" width="256" height="256">SynAVID</h1><p>A Synthetic Audio-Visual Immersive Dataset of Dynamic Scenes</p>
   <div class="byline">
     <ul class="authors" aria-label="Authors">
       <li>Jun Xu<sup>1</sup></li>
@@ -31,19 +32,22 @@
       </svg>
       Dataset
     </a>
+    <a class="local-link" href="#overview-section">Watch the tour <span aria-hidden="true">↓</span></a>
+    <a class="local-link" href="#listening">Compare listeners <span aria-hidden="true">↓</span></a>
   </div>
+
 </header>
 <figure class="photo" id="teaser">
   <button type="button" class="enlarge" aria-label="Enlarge the SynAVID teaser">
     <img src="figures/teaser.webp" width="2400" height="944" fetchpriority="high" alt="Multiview RGB images and left–right waveforms from all eight episodes surround a schematic of the fixed and moving camera–listener pairs.">
   </button>
-  <figcaption>Eight dynamic scenes, seen and heard from fixed and moving viewpoints.</figcaption>
+  <figcaption>Eight dynamic scenes, each recorded for 120 seconds from 60 camera–listener pairs.</figcaption>
 </figure>
 <section id="abstract"><h2>Abstract</h2><p class="abstract-text">Immersive scene modeling requires synchronized visual and auditory observations under changing viewpoints and scene conditions. Obtaining such observations and references for controlled scene changes remains challenging. We introduce SynAVID, a synthetic audio-visual immersive dataset comprising eight indoor and outdoor scenes. Each minute-scale episode combines fixed camera arrays and moving trajectories with synchronized, viewpoint-dependent binaural audio. Shared scene dynamics, sound-source events, and observer poses drive visual rendering and geometry-aware acoustic synthesis. We evaluate existing methods for visual reconstruction, binaural audio reconstruction, and audiovisual editing. Mixed-observation configurations generally improve visual reconstruction on fixed and moving test views, while transiently occupied and sparsely observed regions remain challenging. Methods rank differently on spectral, interaural, and perceptual audio metrics. Geometric and instance annotations expose uneven observation support and local Gaussian representations beyond aggregate scores. Paired references assess target edits and surrounding content, while controlled geometry changes produce listener-dependent acoustic responses.</p></section>
 <section id="overview-section" class="tour"><h2>Eight scenes in one minute</h2>
-<video id="overview" controls playsinline preload="metadata" poster="assets/scene_overview.jpg" width="1600" height="900" aria-label="Eight immersive views with alternating binaural audio"><source src="assets/scene_overview.mp4" type="video/mp4"></video>
+<div class="tour-layout"><div class="tour-film"><video id="overview" controls playsinline preload="metadata" poster="assets/scene_overview.jpg" width="1600" height="900" aria-label="Eight immersive views with alternating binaural audio"><source src="assets/scene_overview.mp4" type="video/mp4"></video>
 <p>Four indoor scenes play together, followed by four outdoor scenes. Each view shows a continuous 30-second excerpt. The gold frame and speaker icon mark the view you hear for each 7.5-second turn.</p>
-<details class="requires-js"><summary>Jump to a scene</summary>
+</div><aside class="tour-chapters requires-js" aria-label="Scene chapters"><div class="chapter-column"><h3>Indoors</h3><button class="chapter" type="button" data-time="0"><img src="stills/concert.jpg" alt="" width="300" height="153"><span>Concert<small>Piano and violin</small></span></button><button class="chapter" type="button" data-time="7.5"><img src="stills/apartment.jpg" alt="" width="300" height="153"><span>Apartment<small>Record player</small></span></button><button class="chapter" type="button" data-time="15"><img src="stills/gym.jpg" alt="" width="300" height="153"><span>Gym<small>Weight impacts</small></span></button><button class="chapter" type="button" data-time="22.5"><img src="stills/mall.jpg" alt="" width="300" height="153"><span>Mall<small>Voices and music</small></span></button></div><div class="chapter-column"><h3>Outdoors</h3><button class="chapter" type="button" data-time="30"><img src="stills/street.jpg" alt="" width="300" height="153"><span>Street<small>Car horn</small></span></button><button class="chapter" type="button" data-time="37.5"><img src="stills/rural.jpg" alt="" width="300" height="153"><span>Rural<small>Animal calls</small></span></button><button class="chapter" type="button" data-time="45"><img src="stills/park.jpg" alt="" width="300" height="153"><span>Park<small>Dance music</small></span></button><button class="chapter" type="button" data-time="52.5"><img src="stills/snow.jpg" alt="" width="300" height="153"><span>Snow<small>Wolf howl</small></span></button></div></aside></div><details class="requires-js"><summary>Film and episode timestamps</summary>
 <table><thead><tr><th>Film time</th><th>Scene</th><th>Sound event</th><th>Episode time heard</th></tr></thead><tbody>
 <tr><td><button type="button" class="cue" data-time="0">0:00</button></td><th scope="row">Concert</th><td>Piano and violin during the stage lift</td><td>40–47.5 s</td></tr>
 <tr><td><button type="button" class="cue" data-time="7.5">0:07.5</button></td><th scope="row">Apartment</th><td>Living-room dance with record-player music</td><td>12.5–20 s</td></tr>
@@ -114,6 +118,30 @@
 </details>
 </section>
 <nav class="contents experiments" aria-label="Supplementary examples"><a href="#occlusion">Dynamic occlusion</a><a href="#listening">Spatial recordings</a><a href="#mall">Mall regions</a><a href="#editing">Concert edits</a><a href="#resources">Credits</a></nav>
+<section id="listening"><h2>One performance, two listening positions</h2>
+<div class="listener-layout">
+<figure class="listener-picture"><img id="listener-still" src="stills/cam45.jpg" alt="Concert stage from fixed listener A at 45 seconds" width="406" height="226"><figcaption id="listener-caption">Fixed listener · cam45 · 45 s</figcaption></figure>
+<div class="listener-controls"><p>During the Concert stage lift, the violin and piano play the same passage for both listeners. Use headphones and switch positions as it plays.</p>
+<form id="listen-select" aria-label="Compare concert recordings"><fieldset><legend>Listener</legend><label><input type="radio" name="position" value="cam45" checked><span>Fixed</span></label><label><input type="radio" name="position" value="immersive02"><span>Moving</span></label></fieldset><fieldset><legend>Instrument</legend><label><input type="radio" name="source" value="violin" checked><span>Violin</span></label><label><input type="radio" name="source" value="piano"><span>Piano</span></label></fieldset></form>
+<audio id="listen-compare" aria-label="Fixed listener, violin" preload="metadata" src="assets/listening/cam45_violin.m4a" controls></audio>
+<p class="listen-meta">Concert · 41–49 s · Original binaural levels</p></div></div>
+<details><summary>Eight scene recordings · Figure 1</summary><p>Each clip plays the mixture received at the indicated camera.</p>
+<div class="scene-audio">
+<figure><figcaption><strong>Concert</strong> · Piano and violin<small>cam04, 20–30 s</small></figcaption><audio controls preload="none" aria-label="Concert — Piano and violin" src="assets/listening/concert.m4a"></audio></figure>
+<figure><figcaption><strong>Apartment</strong> · Television<small>cam34, 83–91 s</small></figcaption><audio controls preload="none" aria-label="Apartment — Television" src="assets/listening/apartment.m4a"></audio></figure>
+<figure><figcaption><strong>Gym</strong> · Weight impacts<small>cam25, 84–92 s</small></figcaption><audio controls preload="none" aria-label="Gym — Weight impacts" src="assets/listening/gym.m4a"></audio></figure>
+<figure><figcaption><strong>Mall</strong> · Conversation<small>mall_fixed_L2_13, 32–40 s</small></figcaption><audio controls preload="none" aria-label="Mall — Conversation" src="assets/listening/mall.m4a"></audio></figure>
+<figure><figcaption><strong>Street</strong> · Car horns<small>cam37, 65–70 s</small></figcaption><audio controls preload="none" aria-label="Street — Car horns" src="assets/listening/street.m4a"></audio></figure>
+<figure><figcaption><strong>Rural</strong> · Wingbeats<small>fixed031, 0–8 s</small></figcaption><audio controls preload="none" aria-label="Rural — Wingbeats" src="assets/listening/rural.m4a"></audio></figure>
+<figure><figcaption><strong>Park</strong> · Dog barks<small>fixed02, 60–66 s</small></figcaption><audio controls preload="none" aria-label="Park — Dog barks" src="assets/listening/park.m4a"></audio></figure>
+<figure><figcaption><strong>Snow</strong> · Wolf howl<small>cam12, 26–33 s</small></figcaption><audio controls preload="none" aria-label="Snow — Wolf howl" src="assets/listening/snow.m4a"></audio></figure>
+</div></details>
+<details><summary>Concert stage lift · Figure 3</summary>
+<p>Hear the same 41–49 s passage from a fixed listener and a moving listener. Each instrument retains its original received level at both ears.</p>
+<table class="audio-matrix"><thead><tr><th scope="col">Listener</th><th scope="col">Piano</th><th scope="col">Violin</th></tr></thead><tbody>
+<tr><th scope="row">A · Fixed<small>cam45</small></th><td data-label="Piano"><audio controls preload="none" aria-label="Piano at listener A · Fixed" src="assets/listening/cam45_piano.m4a"></audio></td><td data-label="Violin"><audio controls preload="none" aria-label="Violin at listener A · Fixed" src="assets/listening/cam45_violin.m4a"></audio></td></tr>
+<tr><th scope="row">B · Moving<small>immersive02</small></th><td data-label="Piano"><audio controls preload="none" aria-label="Piano at listener B · Moving" src="assets/listening/immersive02_piano.m4a"></audio></td><td data-label="Violin"><audio controls preload="none" aria-label="Violin at listener B · Moving" src="assets/listening/immersive02_violin.m4a"></audio></td></tr>
+</tbody></table></details></section>
 <section id="occlusion"><h2>Dynamic occlusion in Concert · Figure 6</h2>
 <p>Two listeners hear the same piano and violin performance. Compare the parked and moving panel at each listener using headphones. Switching clips keeps the playback time and volume.</p>
 <form id="comparison" class="requires-js">
@@ -172,24 +200,7 @@
 <figure><figcaption>30 Hz reflections</figcaption><audio controls preload="none" aria-label="Violin with 30 Hz reflection updates" src="assets/listening/panel_violin_30hz.wav"></audio></figure>
 </div><img loading="lazy" class="plot" src="assets/measurements/reflection_rate_error.svg" alt="Signed reflection energy differences during panel entry, hold, and departure">
 </details></section>
-<section id="listening"><h2>Recordings from Figures 1 and 3</h2>
-<details><summary>Eight scene recordings · Figure 1</summary><p>Each clip plays the mixture received at the indicated camera.</p>
-<div class="scene-audio">
-<figure><figcaption><strong>Concert</strong> · Piano and violin<small>cam04, 20–30 s</small></figcaption><audio controls preload="none" aria-label="Concert — Piano and violin" src="assets/listening/concert.m4a"></audio></figure>
-<figure><figcaption><strong>Apartment</strong> · Television<small>cam34, 83–91 s</small></figcaption><audio controls preload="none" aria-label="Apartment — Television" src="assets/listening/apartment.m4a"></audio></figure>
-<figure><figcaption><strong>Gym</strong> · Weight impacts<small>cam25, 84–92 s</small></figcaption><audio controls preload="none" aria-label="Gym — Weight impacts" src="assets/listening/gym.m4a"></audio></figure>
-<figure><figcaption><strong>Mall</strong> · Conversation<small>mall_fixed_L2_13, 32–40 s</small></figcaption><audio controls preload="none" aria-label="Mall — Conversation" src="assets/listening/mall.m4a"></audio></figure>
-<figure><figcaption><strong>Street</strong> · Car horns<small>cam37, 65–70 s</small></figcaption><audio controls preload="none" aria-label="Street — Car horns" src="assets/listening/street.m4a"></audio></figure>
-<figure><figcaption><strong>Rural</strong> · Wingbeats<small>fixed031, 0–8 s</small></figcaption><audio controls preload="none" aria-label="Rural — Wingbeats" src="assets/listening/rural.m4a"></audio></figure>
-<figure><figcaption><strong>Park</strong> · Dog barks<small>fixed02, 60–66 s</small></figcaption><audio controls preload="none" aria-label="Park — Dog barks" src="assets/listening/park.m4a"></audio></figure>
-<figure><figcaption><strong>Snow</strong> · Wolf howl<small>cam12, 26–33 s</small></figcaption><audio controls preload="none" aria-label="Snow — Wolf howl" src="assets/listening/snow.m4a"></audio></figure>
-</div></details>
-<details><summary>Concert stage lift · Figure 3</summary>
-<p>Hear the same 41–49 s passage from a fixed listener and a moving listener. Each instrument retains its original received level at both ears.</p>
-<table class="audio-matrix"><thead><tr><th scope="col">Listener</th><th scope="col">Piano</th><th scope="col">Violin</th></tr></thead><tbody>
-<tr><th scope="row">A · Fixed<small>cam45</small></th><td data-label="Piano"><audio controls preload="none" aria-label="Piano at listener A · Fixed" src="assets/listening/cam45_piano.m4a"></audio></td><td data-label="Violin"><audio controls preload="none" aria-label="Violin at listener A · Fixed" src="assets/listening/cam45_violin.m4a"></audio></td></tr>
-<tr><th scope="row">B · Moving<small>immersive02</small></th><td data-label="Piano"><audio controls preload="none" aria-label="Piano at listener B · Moving" src="assets/listening/immersive02_piano.m4a"></audio></td><td data-label="Violin"><audio controls preload="none" aria-label="Violin at listener B · Moving" src="assets/listening/immersive02_violin.m4a"></audio></td></tr>
-</tbody></table></details></section>
+
 <section id="mall"><h2>Where Mall reconstruction is measured · Figure 5</h2>
 <p>At 68 s, the overlay marks the two pedestrians and two stationary surfaces used to measure local observation support and reconstruction.</p><div class="image-pair">
 <figure class="photo"><button type="button" class="enlarge" aria-label="Enlarge Original frame"><img loading="lazy" src="assets/mall_reference/reference.png" width="640" height="360" alt="Original frame"></button><figcaption>Original frame</figcaption></figure>
@@ -464,4 +475,6 @@
 <li>Binaural rendering uses the neutral-head response from the FABIAN HRTF database by Fabian Brinkmann, Alexander Lindau, Stefan Weinzierl, Gunnar Geissler, Steven van de Par, Markus Müller-Trapet, Rob Opdam, and Michael Vorländer, CC BY 4.0.<small class="credit-sources">FABIAN HRTF database: https://doi.org/10.14279/depositonce-5718.4<br>CC BY 4.0: https://creativecommons.org/licenses/by/4.0/</small></li>
 </ul></details></footer>
 <dialog id="image-viewer" aria-labelledby="image-caption"><form method="dialog"><strong id="image-caption"></strong><button type="submit" autofocus>Close</button></form><img id="enlarged-image" alt=""></dialog>
-</main></body></html>
+</main><div class="reel-tools" hidden><span id="reel-name">Concert</span>
+<button id="reel-sound" type="button" aria-pressed="false" aria-label="Background sound"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="speaker-off" d="m16 9 6 6m0-6-6 6"/><path class="speaker-on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>Enable background sound</span></button>
+<button id="reel-toggle" aria-label="Play background film" type="button">Play</button></div></body></html>
