@@ -57,7 +57,7 @@ function setReelControls() {
 }
 const reelPlaylist = 'reel-1080p/index.m3u8';
 const hdSwitch = document.getElementById('reel-hd');
-const fastReel = 'immersive01-720p.mp4?v=fast1';
+const fastReel = 'immersive01-720p.mp4?v=fast2';
 let activeQuality;
 let wantsHD = false;
 let hlsPlayer;
